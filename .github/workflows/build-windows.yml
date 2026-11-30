@@ -1,0 +1,40 @@
+name: Build Maurício Finanças PC
+
+on:
+  push:
+    branches:
+      - build-mauricio-financas-exe
+    paths:
+      - 'mauricio-financas-pc.EXE/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: mauricio-financas-pc.EXE
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mauricio-financas-pc.EXE/package.json
+      - name: Instalar dependências
+        run: npm install
+      - name: Gerar instalador e versão portátil
+        run: npm run dist
+      - name: Publicar arquivos EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mauricio-Financas-PC-EXE
+          path: mauricio-financas-pc.EXE/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
