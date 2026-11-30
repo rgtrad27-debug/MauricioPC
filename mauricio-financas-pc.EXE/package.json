@@ -1,0 +1,17 @@
+{
+  "name": "mauricio-financas",
+  "version": "1.0.0",
+  "description": "Maurício Finanças",
+  "author": "Maurício Finanças",
+  "main": "app/main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --publish never" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "com.mauricio.financas.pc",
+    "productName": "Maurício Finanças",
+    "files": ["app/**/*"],
+    "win": { "target": ["nsis", "portable"], "icon": "app/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "MauricioFinancas-Instalador-${version}.exe" },
+    "portable": { "artifactName": "MauricioFinancas-Portatil-${version}.exe" }
+  }
+}
